@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="ArquiteturaDrawio" version="22.0.0">
+
+  <!-- =========================================================== -->
+  <!-- PAGE 1 — Overview das 4 fases                                -->
+  <!-- =========================================================== -->
+  <diagram id="overview" name="1. Vis&#227;o Geral &#8212; 4 fases do dot">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="p1_title" value="Graphviz &#8211; algoritmo &#34;dot&#34;: 4 fases sequenciais" style="text;html=1;align=center;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2120" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p1_sub" value="Cada fase resolve um sub-problema. Sa&#237;da de uma alimenta a pr&#243;xima." style="text;html=1;align=center;fontSize=13;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="2120" height="26" as="geometry"/>
+        </mxCell>
+
+        <!-- Fase 1 swimlane -->
+        <mxCell id="p1_f1" value="Fase 1 &#8212; RANK ASSIGNMENT&#10;(define camadas Y)" style="swimlane;fontSize=14;fontStyle=1;startSize=50;fillColor=#e3f2fd;strokeColor=#1976d2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="500" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_q" value="Problema:&#10;&#34;qual camada vertical cada n&#243; ocupa?&#34;" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="p1_f1">
+          <mxGeometry x="10" y="60" width="480" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_a" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="p1_f1">
+          <mxGeometry x="220" y="120" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_b" value="B" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="p1_f1">
+          <mxGeometry x="220" y="220" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_c" value="C" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="p1_f1">
+          <mxGeometry x="220" y="320" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_e1" style="endArrow=classic;html=1;" edge="1" parent="p1_f1" source="p1_f1_a" target="p1_f1_b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f1_e2" style="endArrow=classic;html=1;" edge="1" parent="p1_f1" source="p1_f1_b" target="p1_f1_c"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f1_r0" value="rank 0" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p1_f1">
+          <mxGeometry x="100" y="125" width="100" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_r1" value="rank 1" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p1_f1">
+          <mxGeometry x="100" y="225" width="100" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_r2" value="rank 2" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p1_f1">
+          <mxGeometry x="100" y="325" width="100" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f1_calc" value="C&#225;lculo:&#10;minimizar &#931; w(u,v)&#183;|rank(v)-rank(u)|&#10;sujeito a rank(v)-rank(u) &#8805; 1&#10;&#10;Solver: Network Simplex&#10;(programa&#231;&#227;o linear inteira)" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontStyle=0;fontFamily=Courier New;spacingLeft=10;fontColor=#333333;" vertex="1" parent="p1_f1">
+          <mxGeometry x="10" y="380" width="480" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Fase 2 swimlane -->
+        <mxCell id="p1_f2" value="Fase 2 &#8212; ORDERING&#10;(ordem X dentro da camada)" style="swimlane;fontSize=14;fontStyle=1;startSize=50;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="560" y="110" width="500" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_q" value="Problema:&#10;&#34;minimizar cruzamentos de arestas entre camadas&#34;" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="p1_f2">
+          <mxGeometry x="10" y="60" width="480" height="40" as="geometry"/>
+        </mxCell>
+        <!-- before -->
+        <mxCell id="p1_f2_b_lbl" value="ANTES" style="text;html=1;align=center;fontSize=10;fontStyle=1;fontColor=#b85450;" vertex="1" parent="p1_f2">
+          <mxGeometry x="20" y="115" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_a1" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="30" y="140" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_b1" value="B" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="150" y="140" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_x1" value="X" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="150" y="220" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_y1" value="Y" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="30" y="220" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_eb1" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p1_f2" source="p1_f2_a1" target="p1_f2_x1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f2_eb2" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p1_f2" source="p1_f2_b1" target="p1_f2_y1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f2_cross" value="&#10005; cruzamento" style="text;html=1;align=center;fontSize=10;fontStyle=1;fontColor=#b85450;" vertex="1" parent="p1_f2">
+          <mxGeometry x="20" y="180" width="200" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- after -->
+        <mxCell id="p1_f2_a_lbl" value="DEPOIS" style="text;html=1;align=center;fontSize=10;fontStyle=1;fontColor=#388e3c;" vertex="1" parent="p1_f2">
+          <mxGeometry x="270" y="115" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_a2" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="280" y="140" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_b2" value="B" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="400" y="140" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_x2" value="X" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="280" y="220" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_y2" value="Y" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f2">
+          <mxGeometry x="400" y="220" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f2_ea1" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p1_f2" source="p1_f2_a2" target="p1_f2_x2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f2_ea2" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p1_f2" source="p1_f2_b2" target="p1_f2_y2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f2_ok" value="&#10003; sem cruzamento" style="text;html=1;align=center;fontSize=10;fontStyle=1;fontColor=#388e3c;" vertex="1" parent="p1_f2">
+          <mxGeometry x="270" y="180" width="200" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p1_f2_calc" value="Heur&#237;stica: MEDIAN&#10;cada n&#243; vai pra mediana das&#10;posi&#231;&#245;es dos vizinhos&#10;&#10;NP-hard exato &#8594; usa&#10;passadas iterativas (24x default)" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontStyle=0;fontFamily=Courier New;spacingLeft=10;fontColor=#333333;" vertex="1" parent="p1_f2">
+          <mxGeometry x="10" y="380" width="480" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Fase 3 -->
+        <mxCell id="p1_f3" value="Fase 3 &#8212; COORDINATE ASSIGNMENT&#10;(X em pixels)" style="swimlane;fontSize=14;fontStyle=1;startSize=50;fillColor=#e8f5e9;strokeColor=#388e3c;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="110" width="500" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_q" value="Problema:&#10;&#34;X exato? Centralizar, alinhar, balancear&#34;" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="p1_f3">
+          <mxGeometry x="10" y="60" width="480" height="40" as="geometry"/>
+        </mxCell>
+        <!-- before: ranked but not balanced -->
+        <mxCell id="p1_f3_n1" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f3">
+          <mxGeometry x="40" y="130" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_n2" value="B" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f3">
+          <mxGeometry x="160" y="130" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_n3" value="C" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f3">
+          <mxGeometry x="200" y="220" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_e1" style="endArrow=classic;html=1;" edge="1" parent="p1_f3" source="p1_f3_n1" target="p1_f3_n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f3_e2" style="endArrow=classic;html=1;" edge="1" parent="p1_f3" source="p1_f3_n2" target="p1_f3_n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f3_arrow" value="&#10142;" style="text;html=1;align=center;fontSize=30;" vertex="1" parent="p1_f3">
+          <mxGeometry x="270" y="170" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <!-- after: balanced -->
+        <mxCell id="p1_f3_n1b" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f3">
+          <mxGeometry x="340" y="130" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_n2b" value="B" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f3">
+          <mxGeometry x="430" y="130" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_n3b" value="C" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f3">
+          <mxGeometry x="385" y="220" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f3_e1b" style="endArrow=classic;html=1;" edge="1" parent="p1_f3" source="p1_f3_n1b" target="p1_f3_n3b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f3_e2b" style="endArrow=classic;html=1;" edge="1" parent="p1_f3" source="p1_f3_n2b" target="p1_f3_n3b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f3_lbl" value="C centralizado&#10;entre pais" style="text;html=1;align=center;fontSize=10;fontStyle=2;fontColor=#388e3c;" vertex="1" parent="p1_f3">
+          <mxGeometry x="340" y="270" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p1_f3_calc" value="Programa&#231;&#227;o Linear:&#10;minimizar &#931; &#937;(u,v)&#183;|x(u)-x(v)|&#10;sujeito a x(v_i+1) - x(v_i) &#8805; &#961;&#10;&#10;Mesmo solver da fase 1&#10;(Network Simplex)" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontStyle=0;fontFamily=Courier New;spacingLeft=10;fontColor=#333333;" vertex="1" parent="p1_f3">
+          <mxGeometry x="10" y="380" width="480" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Fase 4 -->
+        <mxCell id="p1_f4" value="Fase 4 &#8212; EDGE ROUTING&#10;(desenha as arestas)" style="swimlane;fontSize=14;fontStyle=1;startSize=50;fillColor=#fce4ec;strokeColor=#c2185b;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="110" width="500" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_q" value="Problema:&#10;&#34;ligar n&#243;s sem cortar caixas, curvas suaves&#34;" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="p1_f4">
+          <mxGeometry x="10" y="60" width="480" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_n1" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f4">
+          <mxGeometry x="60" y="130" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_d" value="dummy" style="rounded=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=10;" vertex="1" parent="p1_f4">
+          <mxGeometry x="60" y="200" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_n2" value="B" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f4">
+          <mxGeometry x="60" y="270" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_e1" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="p1_f4" source="p1_f4_n1" target="p1_f4_d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f4_e2" style="endArrow=none;html=1;dashed=1;strokeColor=#999999;" edge="1" parent="p1_f4" source="p1_f4_d" target="p1_f4_n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_f4_arrow" value="&#10142; B-spline" style="text;html=1;align=center;fontSize=14;fontStyle=1;" vertex="1" parent="p1_f4">
+          <mxGeometry x="140" y="190" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <!-- after with spline -->
+        <mxCell id="p1_f4_n1b" value="A" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p1_f4">
+          <mxGeometry x="320" y="130" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_n2b" value="B" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p1_f4">
+          <mxGeometry x="320" y="270" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_f4_eb" style="endArrow=classic;html=1;curved=1;strokeWidth=2;strokeColor=#c2185b;" edge="1" parent="p1_f4" source="p1_f4_n1b" target="p1_f4_n2b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="200"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_f4_lbl" value="aresta longa &#8594; curva suave&#10;dummies absorvidos" style="text;html=1;align=center;fontSize=10;fontStyle=2;fontColor=#c2185b;" vertex="1" parent="p1_f4">
+          <mxGeometry x="270" y="320" width="180" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p1_f4_calc" value="Geometria + B-splines:&#10;1. linha reta centro-a-centro&#10;2. detecta colis&#227;o com n&#243;s&#10;3. adiciona pontos de controle&#10;4. interpola spline suave" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontStyle=0;fontFamily=Courier New;spacingLeft=10;fontColor=#333333;" vertex="1" parent="p1_f4">
+          <mxGeometry x="10" y="380" width="480" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Setas entre fases -->
+        <mxCell id="p1_arr1" style="endArrow=classic;html=1;strokeWidth=3;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="360" as="sourcePoint"/>
+            <mxPoint x="560" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_arr2" style="endArrow=classic;html=1;strokeWidth=3;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="360" as="sourcePoint"/>
+            <mxPoint x="1080" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_arr3" style="endArrow=classic;html=1;strokeWidth=3;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1580" y="360" as="sourcePoint"/>
+            <mxPoint x="1600" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Output -->
+        <mxCell id="p1_out" value="SA&#205;DA &#8212; Texto &#34;-Tplain&#34;:&#10;node &#34;A&#34; 1.5 4.0 ...&#10;node &#34;B&#34; 1.5 3.0 ...&#10;edge &#34;A&#34; &#34;B&#34; ...&#10;&#10;Python multiplica por 120 &#8594; pixels drawio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8d6;strokeColor=#d6b656;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="660" width="600" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_out_lbl" value="Sa&#237;da final do &#34;dot&#34;" style="text;html=1;align=center;fontSize=13;fontStyle=1;fontColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="800" y="630" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_out_arr" style="endArrow=classic;html=1;strokeWidth=3;dashed=1;strokeColor=#d6b656;" edge="1" parent="1" source="p1_f4" target="p1_out_lbl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Legenda cores -->
+        <mxCell id="p1_leg" value="Legenda de cores nos exemplos" style="swimlane;fontSize=12;fontStyle=1;startSize=24;fillColor=#fafafa;strokeColor=#cccccc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="850" width="2120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_l1" value="D365 (plugin / entity)" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="p1_leg">
+          <mxGeometry x="20" y="36" width="180" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_l2" value="C# (handler / service)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="p1_leg">
+          <mxGeometry x="220" y="36" width="180" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_l3" value="AWS (lambda / queue / db)" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="p1_leg">
+          <mxGeometry x="420" y="36" width="180" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_l4" value="dummy node (interno Graphviz)" style="rounded=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=10;" vertex="1" parent="p1_leg">
+          <mxGeometry x="620" y="36" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_l5" value="aresta com cruzamento (ruim)" style="rounded=1;fillColor=#ffffff;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="p1_leg">
+          <mxGeometry x="860" y="36" width="220" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_l6" value="aresta limpa (bom)" style="rounded=1;fillColor=#ffffff;strokeColor=#388e3c;fontSize=10;" vertex="1" parent="p1_leg">
+          <mxGeometry x="1100" y="36" width="180" height="28" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- =========================================================== -->
+  <!-- PAGE 2 — Exemplo LINEAR                                       -->
+  <!-- =========================================================== -->
+  <diagram id="linear" name="2. Exemplo Linear (5 n&#243;s)">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="p2_title" value="Exemplo LINEAR &#8212; 5 n&#243;s, fluxo &#250;nico" style="text;html=1;align=center;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2320" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_sub" value="Plugin C# &#8594; SQS &#8594; Lambda &#8594; DynamoDB &#8594; EventBridge" style="text;html=1;align=center;fontSize=14;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="2320" height="26" as="geometry"/>
+        </mxCell>
+
+        <!-- ============ COL 1: ENTRADA ============ -->
+        <mxCell id="p2_col1" value="ENTRADA &#8212; grafo bruto (sem posi&#231;&#245;es)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#fafafa;strokeColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="500" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_desc" value="DOT input:&#10;&#10;digraph G {&#10;  rankdir=TB;&#10;  Plugin &#8594; SQS;&#10;  SQS &#8594; Lambda;&#10;  Lambda &#8594; DDB;&#10;  DDB &#8594; EventBridge;&#10;}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8d6;strokeColor=#d6b656;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="p2_col1">
+          <mxGeometry x="20" y="60" width="460" height="170" as="geometry"/>
+        </mxCell>
+        <!-- nodes random positions -->
+        <mxCell id="p2_in_plugin" value="Plugin C#&#10;(OrderHandler)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p2_col1">
+          <mxGeometry x="280" y="260" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_sqs" value="SQS&#10;orders-queue" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="p2_col1">
+          <mxGeometry x="60" y="380" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_lambda" value="Lambda&#10;Processor" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p2_col1">
+          <mxGeometry x="320" y="500" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_ddb" value="DynamoDB&#10;orders" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="p2_col1">
+          <mxGeometry x="100" y="620" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_eb" value="EventBridge&#10;events-bus" style="rounded=1;fillColor=#ffd9a6;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p2_col1">
+          <mxGeometry x="280" y="740" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_in_e1" style="endArrow=classic;html=1;" edge="1" parent="p2_col1" source="p2_in_plugin" target="p2_in_sqs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_in_e2" style="endArrow=classic;html=1;" edge="1" parent="p2_col1" source="p2_in_sqs" target="p2_in_lambda"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_in_e3" style="endArrow=classic;html=1;" edge="1" parent="p2_col1" source="p2_in_lambda" target="p2_in_ddb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_in_e4" style="endArrow=classic;html=1;" edge="1" parent="p2_col1" source="p2_in_ddb" target="p2_in_eb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_in_note" value="N&#243;s sem posi&#231;&#227;o.&#10;Graphviz precisa calcular.&#10;Mesmas conex&#245;es, layout aleat&#243;rio." style="text;html=1;align=center;fontSize=11;fontStyle=2;fontColor=#666666;" vertex="1" parent="p2_col1">
+          <mxGeometry x="20" y="820" width="460" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ============ COL 2: FASE 1 ============ -->
+        <mxCell id="p2_col2" value="FASE 1 &#8212; Rank Assignment" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#e3f2fd;strokeColor=#1976d2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="110" width="500" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_desc" value="Topological sort + Network Simplex.&#10;Atribui rank inteiro a cada n&#243;.&#10;Aqui &#233; trivial: cadeia linear &#8594; um por rank." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="20" y="60" width="460" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_p" value="Plugin" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="p2_col2">
+          <mxGeometry x="200" y="160" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_s" value="SQS" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="p2_col2">
+          <mxGeometry x="200" y="280" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_l" value="Lambda" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p2_col2">
+          <mxGeometry x="200" y="400" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_d" value="DynamoDB" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="p2_col2">
+          <mxGeometry x="200" y="520" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_e" value="EventBridge" style="rounded=1;fillColor=#ffd9a6;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="p2_col2">
+          <mxGeometry x="200" y="640" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_r0" value="rank 0" style="text;html=1;align=right;fontSize=12;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="60" y="165" width="130" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_r1" value="rank 1" style="text;html=1;align=right;fontSize=12;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="60" y="285" width="130" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_r2" value="rank 2" style="text;html=1;align=right;fontSize=12;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="60" y="405" width="130" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_r3" value="rank 3" style="text;html=1;align=right;fontSize=12;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="60" y="525" width="130" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_r4" value="rank 4" style="text;html=1;align=right;fontSize=12;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="60" y="645" width="130" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f1_e1" style="endArrow=classic;html=1;" edge="1" parent="p2_col2" source="p2_f1_p" target="p2_f1_s"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f1_e2" style="endArrow=classic;html=1;" edge="1" parent="p2_col2" source="p2_f1_s" target="p2_f1_l"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f1_e3" style="endArrow=classic;html=1;" edge="1" parent="p2_col2" source="p2_f1_l" target="p2_f1_d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f1_e4" style="endArrow=classic;html=1;" edge="1" parent="p2_col2" source="p2_f1_d" target="p2_f1_e"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f1_note" value="Sem arestas longas &#8594; sem dummies.&#10;Todas arestas length = 1." style="text;html=1;align=center;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p2_col2">
+          <mxGeometry x="20" y="730" width="460" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ============ COL 3: FASES 2+3 ============ -->
+        <mxCell id="p2_col3" value="FASES 2 + 3 &#8212; Ordering + Coordenadas" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="110" width="500" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f2_desc" value="Fase 2 trivial: 1 n&#243; por camada &#8594; ordering &#250;nico.&#10;Fase 3: X centralizado em todos.&#10;Zero cruzamentos poss&#237;veis." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#e65100;" vertex="1" parent="p2_col3">
+          <mxGeometry x="20" y="60" width="460" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Same vertical alignment but with X=240 explicit -->
+        <mxCell id="p2_f3_p" value="Plugin&#10;x=240, y=160" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="p2_col3">
+          <mxGeometry x="200" y="160" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f3_s" value="SQS&#10;x=240, y=280" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="p2_col3">
+          <mxGeometry x="200" y="280" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f3_l" value="Lambda&#10;x=240, y=400" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="p2_col3">
+          <mxGeometry x="200" y="400" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f3_d" value="DynamoDB&#10;x=240, y=520" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="p2_col3">
+          <mxGeometry x="200" y="520" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f3_e" value="EventBridge&#10;x=240, y=640" style="rounded=1;fillColor=#ffd9a6;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="p2_col3">
+          <mxGeometry x="200" y="640" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f3_e1" style="endArrow=classic;html=1;" edge="1" parent="p2_col3" source="p2_f3_p" target="p2_f3_s"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f3_e2" style="endArrow=classic;html=1;" edge="1" parent="p2_col3" source="p2_f3_s" target="p2_f3_l"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f3_e3" style="endArrow=classic;html=1;" edge="1" parent="p2_col3" source="p2_f3_l" target="p2_f3_d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f3_e4" style="endArrow=classic;html=1;" edge="1" parent="p2_col3" source="p2_f3_d" target="p2_f3_e"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_axis" value="eixo X = 240" style="text;html=1;align=center;fontSize=10;fontStyle=2;fontColor=#e65100;rotation=-90;" vertex="1" parent="p2_col3">
+          <mxGeometry x="370" y="380" width="100" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ============ COL 4: FASE 4 (final) ============ -->
+        <mxCell id="p2_col4" value="FASE 4 &#8212; Edge Routing (final)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#fce4ec;strokeColor=#c2185b;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="110" width="760" height="900" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_desc" value="Linhas retas verticais &#8211; arestas curtas, sem desvio.&#10;Caso linear &#233; o ideal de leitura.&#10;Output -Tplain abaixo, e o &#34;Tpng&#34; renderizaria isso visualmente." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#c2185b;" vertex="1" parent="p2_col4">
+          <mxGeometry x="20" y="60" width="720" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_p" value="Plugin C#&#10;OrderHandler" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="p2_col4">
+          <mxGeometry x="280" y="150" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_s" value="SQS&#10;orders-queue" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="p2_col4">
+          <mxGeometry x="280" y="270" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_l" value="Lambda&#10;OrderProcessor" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="p2_col4">
+          <mxGeometry x="280" y="390" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_d" value="DynamoDB&#10;orders_table" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" vertex="1" parent="p2_col4">
+          <mxGeometry x="280" y="510" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_e" value="EventBridge&#10;events-bus" style="rounded=1;fillColor=#ffd9a6;strokeColor=#d79b00;fontSize=12;fontStyle=1;" vertex="1" parent="p2_col4">
+          <mxGeometry x="280" y="630" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_f4_e1" value="publishes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p2_col4" source="p2_f4_p" target="p2_f4_s"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f4_e2" value="consumes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p2_col4" source="p2_f4_s" target="p2_f4_l"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f4_e3" value="writes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p2_col4" source="p2_f4_l" target="p2_f4_d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_f4_e4" value="streams" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p2_col4" source="p2_f4_d" target="p2_f4_e"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- output text -->
+        <mxCell id="p2_f4_out" value="Sa&#237;da -Tplain:&#10;&#10;node &#34;Plugin&#34;     1.5 4.0 1.5 0.5 ...&#10;node &#34;SQS&#34;        1.5 3.0 1.5 0.5 ...&#10;node &#34;Lambda&#34;     1.5 2.0 1.5 0.5 ...&#10;node &#34;DynamoDB&#34;   1.5 1.0 1.5 0.5 ...&#10;node &#34;EventBridge&#34; 1.5 0.0 1.5 0.5 ...&#10;edge &#34;Plugin&#34; &#34;SQS&#34; 4 1.5 4.0 1.5 3.0 ...&#10;...&#10;&#10;Python:  x = 1.5 * 120 = 180&#10;          y = 4.0 * 120 = 480 (invertido)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8d6;strokeColor=#d6b656;fontFamily=Courier New;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="p2_col4">
+          <mxGeometry x="20" y="720" width="720" height="160" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- =========================================================== -->
+  <!-- PAGE 3 — Exemplo COMPLEXO (com APIGW + Lambda + ECS + RDS)   -->
+  <!-- =========================================================== -->
+  <diagram id="complex" name="3. Exemplo Complexo (APIGW + Lambda + ECS + RDS)">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="2300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="p3_title" value="Exemplo COMPLEXO &#8212; D365 (externo) chama AWS via API Gateway &#8594; Lambda/ECS &#8594; RDS" style="text;html=1;align=center;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="3320" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_sub" value="Dynamics 365 roda em Azure / SaaS &#8211; AWS exposta via API Gateway. Plugins C# fazem HTTP POST. Compute mistura Lambda (rápido) + ECS (batch). Persistência em RDS Postgres." style="text;html=1;align=center;fontSize=13;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="3320" height="26" as="geometry"/>
+        </mxCell>
+
+        <!-- =================================================== -->
+        <!-- SEÇÃO A: ENTRADA (caos)                              -->
+        <!-- =================================================== -->
+        <mxCell id="p3_sa" value="A. ENTRADA &#8212; grafo bruto (sem posições)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#fafafa;strokeColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="720" height="1020" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3a_dp1" value="D365&#10;OrderCreated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontStyle=1;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="40" y="80" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_dp2" value="D365&#10;InvoiceCreated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontStyle=1;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="500" y="220" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_cs1" value="C#&#10;OrderHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontStyle=1;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="280" y="140" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_cs2" value="C#&#10;InvoiceHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontStyle=1;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="80" y="380" width="140" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_cs3" value="C#&#10;AuthService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontStyle=1;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="500" y="430" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3a_ag" value="API Gateway&#10;public-api" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="290" y="520" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3a_l1" value="Lambda&#10;OrderFastPath" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="80" y="690" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_ecs" value="ECS Task&#10;OrderBatchWorker" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="330" y="740" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_l2" value="Lambda&#10;InvoiceProcessor" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="540" y="700" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3a_rds1" value="RDS Postgres&#10;orders_db" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="180" y="890" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3a_rds2" value="RDS Postgres&#10;invoices_db" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=10;" vertex="1" parent="p3_sa">
+          <mxGeometry x="540" y="890" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3a_e1" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_dp1" target="p3a_cs1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e2" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_dp2" target="p3a_cs2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e3" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_cs1" target="p3a_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e4" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_cs2" target="p3a_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e5" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_cs1" target="p3a_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e6" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_cs2" target="p3a_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e7" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_cs3" target="p3a_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e8" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_ag" target="p3a_l1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e9" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_ag" target="p3a_ecs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e10" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_ag" target="p3a_l2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e11" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_l1" target="p3a_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e12" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_ecs" target="p3a_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3a_e13" style="endArrow=classic;html=1;" edge="1" parent="p3_sa" source="p3a_l2" target="p3a_rds2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="p3a_note" value="11 nós, 13 arestas. Posições arbitrárias.&#10;Sem layout, humano não consegue ler.&#10;Graphviz precisa organizar." style="text;html=1;align=center;fontSize=11;fontStyle=2;fontColor=#666666;" vertex="1" parent="p3_sa">
+          <mxGeometry x="20" y="970" width="680" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- =================================================== -->
+        <!-- SEÇÃO B: FASE 1                                      -->
+        <!-- =================================================== -->
+        <mxCell id="p3_sb" value="B. FASE 1 &#8212; Rank Assignment (+ inserção de dummies)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#e3f2fd;strokeColor=#1976d2;" vertex="1" parent="1">
+          <mxGeometry x="780" y="110" width="720" height="1020" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3b_desc" value="Network Simplex resolve PLI. 6 ranks (0..5).&#10;Arestas longas CS1→AG e CS2→AG pulam rank 2 &#8594; cria 2 dummies.&#10;Ordenação X ainda arbitrária &#8594; CRUZAMENTOS (vermelho)." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#1976d2;" vertex="1" parent="p3_sb">
+          <mxGeometry x="20" y="60" width="680" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3b_r0" value="rank 0" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p3_sb"><mxGeometry x="10" y="155" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3b_r1" value="rank 1" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p3_sb"><mxGeometry x="10" y="285" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3b_r2" value="rank 2" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p3_sb"><mxGeometry x="10" y="415" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3b_r3" value="rank 3" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p3_sb"><mxGeometry x="10" y="545" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3b_r4" value="rank 4" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p3_sb"><mxGeometry x="10" y="675" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3b_r5" value="rank 5" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#1976d2;" vertex="1" parent="p3_sb"><mxGeometry x="10" y="805" width="80" height="30" as="geometry"/></mxCell>
+
+        <!-- rank 0: DP2 left, DP1 right (BAD ordering) -->
+        <mxCell id="p3b_dp2" value="DP2&#10;Invoice" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="180" y="150" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3b_dp1" value="DP1&#10;Order" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="500" y="150" width="100" height="40" as="geometry"/></mxCell>
+
+        <!-- rank 1: CS1 left, CS2 right -->
+        <mxCell id="p3b_cs1" value="CS1&#10;OrderHdlr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="180" y="280" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3b_cs2" value="CS2&#10;InvoiceHdlr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="500" y="280" width="100" height="40" as="geometry"/></mxCell>
+
+        <!-- rank 2: 3 nodes (CS3, d1, d2) -->
+        <mxCell id="p3b_d1" value="dummy&#10;(CS1→AG)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="500" y="410" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3b_cs3" value="CS3&#10;AuthSvc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="340" y="410" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3b_d2" value="dummy&#10;(CS2→AG)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="180" y="410" width="100" height="40" as="geometry"/></mxCell>
+
+        <!-- rank 3: AG -->
+        <mxCell id="p3b_ag" value="AG&#10;API GW" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="370" y="540" width="48" height="48" as="geometry"/></mxCell>
+
+        <!-- rank 4: L1, ECS, L2 -->
+        <mxCell id="p3b_l1" value="L1&#10;FastPath" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="180" y="670" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3b_ecs" value="ECS&#10;BatchW." style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="370" y="670" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3b_l2" value="L2&#10;Invoice" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="560" y="670" width="48" height="48" as="geometry"/></mxCell>
+
+        <!-- rank 5: RDS1, RDS2 -->
+        <mxCell id="p3b_rds1" value="RDS1&#10;orders" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="240" y="800" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3b_rds2" value="RDS2&#10;invoices" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=9;" vertex="1" parent="p3_sb"><mxGeometry x="560" y="800" width="48" height="48" as="geometry"/></mxCell>
+
+        <!-- edges (with crossings highlighted) -->
+        <mxCell id="p3b_e1" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_dp1" target="p3b_cs1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e2" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_dp2" target="p3b_cs2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e3" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_cs1" target="p3b_d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e4" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_cs2" target="p3b_d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e5" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_cs1" target="p3b_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e6" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_cs2" target="p3b_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e7" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_d1" target="p3b_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e8" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_d2" target="p3b_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e9" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_cs3" target="p3b_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e10" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_ag" target="p3b_l1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e11" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_ag" target="p3b_ecs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e12" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_ag" target="p3b_l2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e13" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_l1" target="p3b_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e14" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_ecs" target="p3b_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3b_e15" style="endArrow=classic;html=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="p3_sb" source="p3b_l2" target="p3b_rds2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="p3b_note" value="2 dummies inseridos no rank 2 (path CS1→AG e CS2→AG saltam rank).&#10;Ordem X arbitrária &#8594; muitos cruzamentos vermelhos." style="text;html=1;align=center;fontSize=11;fontStyle=2;fontColor=#b85450;" vertex="1" parent="p3_sb">
+          <mxGeometry x="20" y="900" width="680" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- =================================================== -->
+        <!-- SEÇÃO C: FASE 2 (ordering)                           -->
+        <!-- =================================================== -->
+        <mxCell id="p3_sc" value="C. FASE 2 &#8212; Ordering (median heuristic, 24 passadas)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="110" width="720" height="1020" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3c_desc" value="Cada nó gravita pra mediana dos vizinhos.&#10;DP1/CS1 alinhados à esquerda; DP2/CS2 à direita.&#10;Dummies trazidos próximos aos pais.&#10;Resultado: cruzamentos minimizados." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#e65100;" vertex="1" parent="p3_sc">
+          <mxGeometry x="20" y="60" width="680" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3c_r0" value="rank 0" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#e65100;" vertex="1" parent="p3_sc"><mxGeometry x="10" y="155" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3c_r1" value="rank 1" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#e65100;" vertex="1" parent="p3_sc"><mxGeometry x="10" y="285" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3c_r2" value="rank 2" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#e65100;" vertex="1" parent="p3_sc"><mxGeometry x="10" y="415" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3c_r3" value="rank 3" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#e65100;" vertex="1" parent="p3_sc"><mxGeometry x="10" y="545" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3c_r4" value="rank 4" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#e65100;" vertex="1" parent="p3_sc"><mxGeometry x="10" y="675" width="80" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3c_r5" value="rank 5" style="text;html=1;align=right;fontSize=11;fontStyle=2;fontColor=#e65100;" vertex="1" parent="p3_sc"><mxGeometry x="10" y="805" width="80" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_dp1" value="DP1&#10;Order" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="180" y="150" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3c_dp2" value="DP2&#10;Invoice" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="500" y="150" width="100" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_cs1" value="CS1&#10;OrderHdlr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="180" y="280" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3c_cs2" value="CS2&#10;InvoiceHdlr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="500" y="280" width="100" height="40" as="geometry"/></mxCell>
+
+        <!-- rank 2 reordered: d1 (under CS1), CS3 (center), d2 (under CS2) -->
+        <mxCell id="p3c_d1" value="dummy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="180" y="410" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3c_cs3" value="CS3&#10;AuthSvc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="340" y="410" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3c_d2" value="dummy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="500" y="410" width="100" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_ag" value="AG&#10;API GW" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="360" y="540" width="48" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_l1" value="L1&#10;FastPath" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="200" y="670" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3c_ecs" value="ECS&#10;BatchW." style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="370" y="670" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3c_l2" value="L2&#10;Invoice" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="540" y="670" width="48" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_rds1" value="RDS1&#10;orders" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="270" y="800" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3c_rds2" value="RDS2&#10;invoices" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=9;" vertex="1" parent="p3_sc"><mxGeometry x="540" y="800" width="48" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_e1" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_dp1" target="p3c_cs1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e2" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_dp2" target="p3c_cs2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e3" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_cs1" target="p3c_d1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e4" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_cs2" target="p3c_d2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e5" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_cs1" target="p3c_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e6" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_cs2" target="p3c_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e7" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_d1" target="p3c_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e8" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_d2" target="p3c_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e9" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_cs3" target="p3c_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e10" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_ag" target="p3c_l1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e11" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_ag" target="p3c_ecs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e12" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_ag" target="p3c_l2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e13" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_l1" target="p3c_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e14" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_ecs" target="p3c_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3c_e15" style="endArrow=classic;html=1;strokeColor=#388e3c;" edge="1" parent="p3_sc" source="p3c_l2" target="p3c_rds2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="p3c_calc" value="Cálculo median pra CS3:&#10;CS3 conecta a CS1 (x=180) e CS2 (x=500)&#10;median = (180+500)/2 = 340  &#8594; CS3 vai pra x=340&#10;&#10;Iteração L+1 baseado em L (down pass) + L-1 (up pass)&#10;até 24 vezes ou convergir." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#e65100;fontFamily=Courier New;fontSize=10;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="p3_sc">
+          <mxGeometry x="20" y="880" width="680" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- =================================================== -->
+        <!-- SEÇÃO D: FASE 3 (coords em pixels)                   -->
+        <!-- =================================================== -->
+        <mxCell id="p3_sd" value="D. FASE 3 &#8212; Coordinate Assignment (X em pixels reais)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#e8f5e9;strokeColor=#388e3c;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1160" width="1640" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3d_desc" value="Antes (fase 2): X = índice ordinal. Agora: X = pixels precisos.&#10;Network Simplex aplica pesos: aresta entre dummies tem peso 8 &#8594; força reta vertical.&#10;Aresta real-real peso 1 &#8594; flexível.&#10;Output: nó tem coordenada (x, y) absoluta pronta pra renderizar." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#388e3c;" vertex="1" parent="p3_sd">
+          <mxGeometry x="20" y="60" width="1600" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3d_dp1" value="DP1&#10;x=240" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="200" y="160" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3d_dp2" value="DP2&#10;x=780" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="740" y="160" width="100" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="p3d_cs1" value="CS1&#10;x=240" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="200" y="240" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3d_cs2" value="CS2&#10;x=780" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="740" y="240" width="100" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="p3d_d1" value="dummy&#10;x=240" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="200" y="320" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3d_cs3" value="CS3&#10;x=510" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="470" y="320" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3d_d2" value="dummy&#10;x=780" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontStyle=2;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="740" y="320" width="100" height="40" as="geometry"/></mxCell>
+
+        <mxCell id="p3d_ag" value="AG&#10;x=510" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="486" y="400" width="48" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="p3d_l1" value="L1&#10;x=240" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="216" y="480" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3d_ecs" value="ECS&#10;x=510" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="486" y="480" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3d_l2" value="L2&#10;x=780" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=9;" vertex="1" parent="p3_sd"><mxGeometry x="756" y="480" width="48" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="p3d_rds_note" value="(RDS1, RDS2 abaixo — herdam X dos pais)" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#388e3c;" vertex="1" parent="p3_sd">
+          <mxGeometry x="200" y="540" width="380" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3d_calc" value="Programação Linear:&#10;&#10;minimizar:&#10;  Σ Ω(u,v) · |x(u) - x(v)|&#10;&#10;sujeito a:&#10;  x(vᵢ₊₁) - x(vᵢ) ≥ 120          (spacing mínimo)&#10;  Ω(dummy, dummy) = 8           (peso alto = força reta)&#10;  Ω(dummy, real) = 2            (médio)&#10;  Ω(real, real) = 1             (baixo = flexível)&#10;&#10;Mesmo solver Network Simplex da Fase 1.&#10;Resultado: dummies preservam X dos pais; reais balanceados." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8d6;strokeColor=#d6b656;fontFamily=Courier New;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="p3_sd">
+          <mxGeometry x="900" y="160" width="700" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3d_obs" value="Observe:&#10;&#8226; d1 (x=240) e CS1 (x=240) alinhados verticalmente &#8594; aresta CS1→AG vai parecer reta&#10;&#8226; d2 (x=780) e CS2 (x=780) idem&#10;&#8226; CS3 (x=510) e AG (x=510) também alinhados &#8594; aresta CS3→AG reta&#10;&#8226; ECS (x=510) abaixo do AG &#8594; sem desvio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#388e3c;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="p3_sd">
+          <mxGeometry x="900" y="450" width="700" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- =================================================== -->
+        <!-- SEÇÃO E: FASE 4 (resultado final renderizado)        -->
+        <!-- =================================================== -->
+        <mxCell id="p3_se" value="E. FASE 4 &#8212; Edge Routing (resultado FINAL renderizado com ícones AWS)" style="swimlane;fontSize=13;fontStyle=1;startSize=40;fillColor=#fce4ec;strokeColor=#c2185b;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="1160" width="1640" height="1100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_desc" value="Dummies absorvidos pelas B-splines. Arestas longas viram curvas suaves.&#10;Layout hierárquico legível. D365 no topo (fonte), RDS embaixo (sink)." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=2;spacingLeft=10;spacingTop=4;fontColor=#c2185b;" vertex="1" parent="p3_se">
+          <mxGeometry x="20" y="60" width="1600" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Final nodes — D365 row -->
+        <mxCell id="p3e_dp1" value="D365 Plugin&#10;OrderCreated&#10;(SaaS, externo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="p3_se">
+          <mxGeometry x="240" y="140" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_dp2" value="D365 Plugin&#10;InvoiceCreated&#10;(SaaS, externo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="p3_se">
+          <mxGeometry x="780" y="140" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- C# row -->
+        <mxCell id="p3e_cs1" value="C#&#10;OrderHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="p3_se">
+          <mxGeometry x="240" y="260" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_cs2" value="C#&#10;InvoiceHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="p3_se">
+          <mxGeometry x="780" y="260" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_cs3" value="C#&#10;AuthService&#10;(shared)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontStyle=1;fontSize=11;" vertex="1" parent="p3_se">
+          <mxGeometry x="510" y="380" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Boundary line: D365/Azure ⇄ AWS -->
+        <mxCell id="p3e_boundary" value="==================  AWS BOUNDARY  ==================" style="text;html=1;align=center;fontSize=10;fontStyle=1;fontColor=#888888;" vertex="1" parent="p3_se">
+          <mxGeometry x="60" y="475" width="1500" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- API Gateway -->
+        <mxCell id="p3e_ag" value="API Gateway&#10;public-api" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontSize=11;fontStyle=1;" vertex="1" parent="p3_se">
+          <mxGeometry x="560" y="510" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Compute row: Lambda, ECS, Lambda -->
+        <mxCell id="p3e_l1" value="Lambda&#10;OrderFastPath" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=11;fontStyle=1;" vertex="1" parent="p3_se">
+          <mxGeometry x="260" y="700" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_ecs" value="ECS Task&#10;OrderBatchWorker" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;fontSize=11;fontStyle=1;" vertex="1" parent="p3_se">
+          <mxGeometry x="560" y="700" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_l2" value="Lambda&#10;InvoiceProcessor" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=11;fontStyle=1;" vertex="1" parent="p3_se">
+          <mxGeometry x="860" y="700" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- RDS row -->
+        <mxCell id="p3e_rds1" value="RDS Postgres&#10;orders_db" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=11;fontStyle=1;" vertex="1" parent="p3_se">
+          <mxGeometry x="380" y="900" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_rds2" value="RDS Postgres&#10;invoices_db" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=11;fontStyle=1;" vertex="1" parent="p3_se">
+          <mxGeometry x="860" y="900" width="80" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Final edges with labels -->
+        <mxCell id="p3e_x1" value="executes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_dp1" target="p3e_cs1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x2" value="executes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_dp2" target="p3e_cs2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x3" value="calls auth" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_cs1" target="p3e_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x4" value="calls auth" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_cs2" target="p3e_cs3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x5" value="POST /orders" style="endArrow=classic;html=1;curved=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_cs1" target="p3e_ag">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="330" y="550"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3e_x6" value="POST /invoices" style="endArrow=classic;html=1;curved=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_cs2" target="p3e_ag">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="870" y="550"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3e_x7" value="validate jwt" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_cs3" target="p3e_ag"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x8" value="route /fast" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_ag" target="p3e_l1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x9" value="route /batch" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_ag" target="p3e_ecs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x10" value="route /invoices" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_ag" target="p3e_l2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x11" value="writes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_l1" target="p3e_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x12" value="writes (batch)" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_ecs" target="p3e_rds1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3e_x13" value="writes" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="p3_se" source="p3e_l2" target="p3e_rds2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <!-- Summary box -->
+        <mxCell id="p3e_summary" value="Conclusão do exemplo COMPLEXO&#10;&#10;Topologia:&#10;&#8226; 11 nós reais + 2 dummies internos (absorvidos no render final)&#10;&#8226; D365 Azure/SaaS &#8594; AWS via API Gateway (boundary cross-cloud)&#10;&#8226; AG é HUB: 3 entradas (CS1, CS2, CS3) e 3 saídas (L1, ECS, L2)&#10;&#8226; ECS pra batch pesado; Lambda pra fast path&#10;&#8226; RDS1 recebe escrita de DOIS computes (L1 + ECS)&#10;&#10;Por que ficou legível:&#10;&#8226; Fase 1 deu hierarquia (6 ranks)&#10;&#8226; Fase 2 alinhou colunas Order (esq) / Invoice (dir)&#10;&#8226; Fase 3 colocou pixels exatos pra evitar sobreposição&#10;&#8226; Fase 4 curvou só onde precisou (CS1/CS2 → AG)&#10;&#10;Sem Graphviz: posicionar 11 nós + 13 edges manual &#8594; 30min e ainda fica ruim.&#10;Com Graphviz: subprocess de 50ms gera tudo automático." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8d6;strokeColor=#d6b656;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="p3_se">
+          <mxGeometry x="1020" y="140" width="600" height="500" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend final -->
+        <mxCell id="p3e_legend" value="Legenda" style="swimlane;fontSize=11;fontStyle=1;startSize=24;fillColor=#fafafa;strokeColor=#cccccc;" vertex="1" parent="p3_se">
+          <mxGeometry x="1020" y="680" width="600" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3e_leg1" value="D365 Plugin (Azure/SaaS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#002050;strokeColor=#001030;fontColor=#ffffff;fontSize=10;" vertex="1" parent="p3e_legend"><mxGeometry x="20" y="40" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3e_leg2" value="C# (handler / service)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512BD4;strokeColor=#3a1d99;fontColor=#ffffff;fontSize=10;" vertex="1" parent="p3e_legend"><mxGeometry x="20" y="80" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="p3e_leg3" value="API Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fontSize=10;" vertex="1" parent="p3e_legend"><mxGeometry x="20" y="130" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3e_leg4" value="Lambda" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontSize=10;" vertex="1" parent="p3e_legend"><mxGeometry x="160" y="130" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3e_leg5" value="ECS Task" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_service;fontSize=10;" vertex="1" parent="p3e_legend"><mxGeometry x="290" y="130" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3e_leg6" value="RDS Postgres" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;fontSize=10;" vertex="1" parent="p3e_legend"><mxGeometry x="420" y="130" width="48" height="48" as="geometry"/></mxCell>
+        <mxCell id="p3e_leg7" value="Ícones AWS oficiais (mxgraph.aws4.*).&#10;Cores seguem palette AWS:&#10;&#8226; Roxo #8C4FFF = Networking (APIGW)&#10;&#8226; Laranja #ED7100 = Compute (Lambda, ECS)&#10;&#8226; Azul #3334B9 = Database (RDS)" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#666666;spacingLeft=10;" vertex="1" parent="p3e_legend"><mxGeometry x="20" y="200" width="560" height="80" as="geometry"/></mxCell>
+
+        <!-- Setas inter-seção -->
+        <mxCell id="p3_arr_ab" style="endArrow=classic;html=1;strokeWidth=4;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="600" as="sourcePoint"/>
+            <mxPoint x="780" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_arr_bc" style="endArrow=classic;html=1;strokeWidth=4;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1500" y="600" as="sourcePoint"/>
+            <mxPoint x="1520" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_arr_cd" style="endArrow=classic;html=1;strokeWidth=4;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="900" y="1140" as="sourcePoint"/>
+            <mxPoint x="900" y="1160" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_arr_de" style="endArrow=classic;html=1;strokeWidth=4;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1680" y="1450" as="sourcePoint"/>
+            <mxPoint x="1700" y="1450" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>

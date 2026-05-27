@@ -1,0 +1,29 @@
+# Overrides manuais aplicados pelo render.
+# Use pra casos que parser/LLM não pega (reflection, plugins late-bound)
+# ou pra ajustar o diagrama final.
+
+# Nós adicionais (mesmo schema do modelo intermediário)
+extra_nodes: []
+# Exemplo:
+# - id: csharp.class.HiddenLateBoundHandler
+#   type: csharp.plugin
+#   label: "HiddenLateBoundHandler"
+#   source: csharp
+#   evidence: "manual override"
+#   props:
+#     fqn: "Contoso.Plugins.HiddenLateBoundHandler"
+
+# Edges adicionais
+extra_edges: []
+# Exemplo:
+# - from: d365.plugin_step.SomeStep.Create.account
+#   to: csharp.class.Contoso.Plugins.HiddenLateBoundHandler
+#   kind: executes
+#   confidence: 1.0
+#   evidence: ["manual override"]
+
+# IDs (ou prefixos com .*) escondidos do diagrama
+hide_nodes:
+  - aws.iam_role.*
+  - aws.cloudwatch.*
+  # - d365.webresource.*
